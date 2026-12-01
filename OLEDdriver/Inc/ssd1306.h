@@ -1,0 +1,20 @@
+/*
+ * ssd1306.h
+ *
+ *  Created on: 20 Sept 2026
+ *      Author: shreya
+ */
+
+#ifndef SSD1306_H_
+#define SSD1306_H_
+#include "i2c.h"
+
+#define SSD1306_ADDR 0X3C //0X3C<<1
+#define SSD1306_CMD 0x00 //control byte for cmd
+#define SSD1306_DATA 0x40 //control byte for data
+
+void send_cmd(uint8_t cmd);
+void ssd1306_init(void);
+
+
+#endif /* SSD1306_H_ */
