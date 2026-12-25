@@ -7,10 +7,11 @@
 #include "i2c.h"
 #define I2C_TIMEOUT 100000U
 void i2c1_init(void){
-	I2C1 ->CR1 &= ~(1<<0); //peripheral disable
 	//clocks enable
 	RCC->AHB1ENR |= (1<<1); //port B clock
 	RCC ->APB1ENR |= (1<<21); //i2c1 clock
+	I2C1 ->CR1 &= ~(1<<0); //peripheral disable
+
 
 	/*PB6 is wired to I2C1-SCL at AF4. PB7 to I2C1-SDA
 	 * pins are mux-ed together and the way you configure them decides how they
@@ -30,7 +31,7 @@ void i2c1_init(void){
 	GPIOB ->PUPDR |= ((1<<12)|(1<<14)); //set 6th and 7th pin to pull up i.e. 01
 
 	//now onto alternate function
-	GPIOB ->AFR[0] = ~((0xF<<24)| (0xF<<28)); //clear 6th and 7th pin
+	GPIOB->AFR[0] &= ~((0xFU << 24) | (0xFU << 28)); //clear 6th and 7th pin
 	GPIOB ->AFR[0] |= (4<<24)|(4<<28); //AF4- leftshift 4 i.e. 0100
 
 	//reset and configure I2C1
@@ -38,7 +39,7 @@ void i2c1_init(void){
 	I2C1 ->CR1 &= ~(1<<15); //release by clear
 
 	//i2c clock
-	I2C1 ->CR1 |= (10<<0); //16MHz APB1 clk
+	I2C1->CR2 = 16; //16MHz APB1 clk
 	I2C1 ->CCR = 80;
 	I2C1 ->TRISE =17;//16mhz/1mhz + 1
 
