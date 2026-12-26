@@ -12,10 +12,6 @@
 #include <stdint.h>
 #include "i2c.h"
 
-#if !defined(__SOFT_FP__) && defined(__ARM_FP)
-  #warning "FPU is not initialised, but the project is compiling for an FPU. Please initialise the FPU before use."
-#endif
-
 int main(void){
 	i2c1_init();
 	i2c1_start();
