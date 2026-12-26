@@ -29,7 +29,7 @@ int main(void){
 				0X22, 0, 7, //rows/pages
 				0XA4,//display ram contents
 				0XA6, //normal display
-				0XAF/*display off*/};
+				0XAF/*display on*/};
 		for (unsigned int i = 0; i<sizeof(commands);i++){
 			i2c1_writeData(0x80);
 			i2c1_writeData(commands[i]);

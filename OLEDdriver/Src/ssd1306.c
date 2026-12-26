@@ -13,6 +13,11 @@ void i2c1_writeData(uint8_t data);
 #include "ssd1306.h"
 #include "i2c.h"
 
+#define OLED_WIDTH 128
+#define OLED_HEIGHT 64
+
+static uint8_t framebuffer[1024]={0};
+
 void send_cmd(uint8_t cmd){
 	i2c1_start();
 	i2c1_writeAdd(SSD1306_ADDR);
@@ -48,6 +53,7 @@ void ssd1306_init(void){
     for (uint32_t i = 0; i<sizeof(seq);i++){
     	i2c1_writeData(seq[i]);
     }
+    i2c1_writeData(0xAE);
     i2c1_stop();
 
 
