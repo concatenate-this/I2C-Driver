@@ -1,0 +1,19 @@
+# IDE metadata
+.metadata/
+
+# Build artifacts
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.hex
+*.map
+*.list
+*.su
+*.cyclo
+
+# Temporary files
+*.log
+*.swp
+*~
