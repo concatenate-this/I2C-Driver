@@ -17,3 +17,4 @@ Release/
 *.log
 *.swp
 *~
+/OLEDdriver/.settings/language.settings.xml
