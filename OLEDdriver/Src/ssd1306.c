@@ -21,7 +21,7 @@ static uint8_t framebuffer[1024]={0};
 void send_cmd(uint8_t cmd){
 	i2c1_start();
 	i2c1_writeAdd(SSD1306_ADDR);
-	i2c1_writeData(SSD1306_DATA);
+	i2c1_writeData(SSD1306_CMD);
 	i2c1_writeData(cmd);
 	i2c1_stop();
 }
@@ -53,8 +53,38 @@ void ssd1306_init(void){
     for (uint32_t i = 0; i<sizeof(seq);i++){
     	i2c1_writeData(seq[i]);
     }
-    i2c1_writeData(0xAE);
+    //i2c1_writeData(0xAE);
     i2c1_stop();
-
-
 }
+
+void ssd1306_drawPixel(uint8_t x, uint8_t y){
+	//check coordinate boundary
+	if (x>=OLED_WIDTH || y>= OLED_HEIGHT)		return;
+	//byte index  = (y/8) *128 + x
+	uint16_t byteIndex = (y/8) *128 +x;
+	//bit posn  = y%8
+	uint8_t bitPosn = y%8;
+	//set da bits BITWISE OR ALWAYS BITWISE OPS NEVER MANUAL SHIT
+	framebuffer[byteIndex] |= (1U<<bitPosn);
+}
+
+int ssd1306_update(void){
+	const uint8_t commands[]={
+			0x21,0,127,  //columns
+			0x22,0,7  //rows
+	};
+	i2c1_start();
+	int status = i2c1_writeAdd(SSD1306_ADDR);
+	if (status!= 0) return status;
+	for (uint32_t i = 0; i<sizeof(commands);i++){
+		i2c1_writeData(0x80);
+		i2c1_writeData(commands[i]);
+	}
+	i2c1_writeData(SSD1306_DATA);
+	for(uint32_t i=0; i<sizeof(framebuffer);i++){
+		i2c1_writeData(framebuffer[i]);
+	}
+	i2c1_stop();
+	return 0;
+}
+
