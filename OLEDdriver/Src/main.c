@@ -44,14 +44,14 @@ int main(void){
 //	}
 
 	ssd1306_init();
-	for (int x = 10;x<=117;x++){
-		ssd1306_drawPixel(x,10);
-		ssd1306_drawPixel(x,53);
+	for (int x = 0; x<128;x++){
+		for (int y = 0;y<64;y++){
+			ssd1306_drawPixel(x,y);
+		}
 	}
-	for (int y = 10;y<=53;y++){
-		ssd1306_drawPixel(10,y);
-		ssd1306_drawPixel(117,y);
-	}
+	ssd1306_clearPixel(10,10);
+	ssd1306_clearPixel(64,32);
+	ssd1306_clearPixel(120,60);
 	ssd1306_update();
 	for(;;);
 }

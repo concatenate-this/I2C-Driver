@@ -88,3 +88,14 @@ int ssd1306_update(void){
 	return 0;
 }
 
+void ssd1306_clear(void){
+	for (int i = 0; i<sizeof(framebuffer);i++){
+		framebuffer[i]=0;
+	}
+}
+void ssd1306_clearPixel(uint8_t x, uint8_t y){
+	if (x>OLED_WIDTH || y>OLED_HEIGHT) return;
+	uint16_t byteIndex = (y/8)*OLED_WIDTH+x;
+	uint8_t bitPosn = y%8;
+	framebuffer[byteIndex] &= ~(1U <<bitPosn);
+}
