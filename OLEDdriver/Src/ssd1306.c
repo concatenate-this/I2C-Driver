@@ -12,6 +12,7 @@ void i2c1_writeData(uint8_t data);
  */
 #include "ssd1306.h"
 #include "i2c.h"
+#include <stdlib.h>
 
 #define OLED_WIDTH 128
 #define OLED_HEIGHT 64
@@ -98,4 +99,42 @@ void ssd1306_clearPixel(uint8_t x, uint8_t y){
 	uint16_t byteIndex = (y/8)*OLED_WIDTH+x;
 	uint8_t bitPosn = y%8;
 	framebuffer[byteIndex] &= ~(1U <<bitPosn);
+}
+
+void ssd1306_drawLine(int x0, int y0, int x1, int y1) {
+    int16_t dx = abs(x1 - x0);
+    int16_t dy = abs(y1 - y0);
+    int16_t error = 0;
+
+    int16_t sx = (x1 >= x0) ? 1 : -1;
+    int16_t sy = (y1 >= y0) ? 1 : -1;
+
+    int16_t x = x0;
+    int16_t y = y0;
+
+    if (dx >= dy) {
+        for (int i = 0; i <= dx; i++) {
+            ssd1306_drawPixel(x, y);
+
+            x += sx;
+            error += dy;
+
+            if (2 * error >= dx) {
+                y += sy;
+                error -= dx;
+            }
+        }
+    } else {
+        for (int i = 0; i <= dy; i++) {
+            ssd1306_drawPixel(x, y);
+
+            y += sy;
+            error += dx;
+
+            if (2 * error >= dy) {
+                x += sx;
+                error -= dy;
+            }
+        }
+    }
 }

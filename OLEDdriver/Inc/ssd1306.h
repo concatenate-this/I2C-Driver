@@ -19,4 +19,5 @@ void ssd1306_drawPixel(uint8_t x, uint8_t y);
 int ssd1306_update(void);
 void ssd1306_clear(void);
 void ssd1306_clearPixel(uint8_t x, uint8_t y);
+void ssd1306_drawLine(int x0, int y0, int x1, int y1);
 #endif /* SSD1306_H_ */

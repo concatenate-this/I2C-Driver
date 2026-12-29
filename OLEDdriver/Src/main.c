@@ -43,15 +43,16 @@ int main(void){
 //		i2c1_stop();
 //	}
 
-	ssd1306_init();
-	for (int x = 0; x<128;x++){
-		for (int y = 0;y<64;y++){
-			ssd1306_drawPixel(x,y);
-		}
-	}
-	ssd1306_clearPixel(10,10);
-	ssd1306_clearPixel(64,32);
-	ssd1306_clearPixel(120,60);
+//	ssd1306_init();
+//	ssd1306_clear();
+//	ssd1306_drawLine(10,10,110,60);
+//	ssd1306_drawLine(10,10,20,20);
+//	ssd1306_drawLine(110,50,10,10);
+//	ssd1306_drawLine(10,60,110,10);
+//	ssd1306_drawLine(64,0,64,63);
+//	ssd1306_drawLine(0,32,127,32);
+	ssd1306_drawLine(50,50,50,50);
+
 	ssd1306_update();
 	for(;;);
 }
