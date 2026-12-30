@@ -138,3 +138,66 @@ void ssd1306_drawLine(int x0, int y0, int x1, int y1) {
         }
     }
 }
+
+
+void ssd1306_drawRectangle(int x, int y, int width, int height){
+	//(x,y) to (x+w-1 ,y)
+	//(x,y) to (x,y+h-1)
+	//(x+w-1 ,y) to (x+w-1 ,y+h-1)
+	//(x,y+h-1) to (x+w-1 ,y+h-1)
+	if (width <= 0 || height <= 0) return;
+
+	ssd1306_drawLine(x,y,x+width-1,y);
+	ssd1306_drawLine(x,y,x,y+height-1);
+	ssd1306_drawLine(x+width-1,y,x+width-1,y+height-1);
+	ssd1306_drawLine(x,y+height-1,x+width-1,y+height-1);
+}
+
+void ssd1306_drawCircle(int xc, int yc, int r){
+	//exploit 8 symmetric points
+	if (r<0) return;
+	int x = 0;
+	int y = r;
+	int error = 1 - r;
+	while (x <= y) {
+		ssd1306_drawPixel(xc + x, yc + y);
+		ssd1306_drawPixel(xc - x, yc + y);
+		ssd1306_drawPixel(xc + x, yc - y);
+		ssd1306_drawPixel(xc - x, yc - y);
+		ssd1306_drawPixel(xc + y, yc + x);
+		ssd1306_drawPixel(xc - y, yc + x);
+		ssd1306_drawPixel(xc + y, yc - x);
+		ssd1306_drawPixel(xc - y, yc - x);
+	    x++;
+
+	    if (error < 0) {
+	        error += 2 * x + 1;
+	    } else {
+	        y--;
+	        error += 2 * (x - y) + 1;
+	    }
+	}
+}
+
+void ssd1306_drawSemicircle(int xc, int yc, int r, int direction){
+	if (r < 0 || (direction != -1 && direction != 1))  return;
+	int x = 0;
+	int y = r;
+	int error = 1 - r;
+	while (x <= y) {
+		ssd1306_drawPixel(xc + x, yc + direction * y);
+		ssd1306_drawPixel(xc - x, yc + direction * y);
+		ssd1306_drawPixel(xc + y, yc + direction * x);
+		ssd1306_drawPixel(xc - y, yc + direction * x);
+		x++;
+
+	    if (error < 0) {
+	        error += 2 * x + 1;
+	    } else {
+	        y--;
+	        error += 2 * (x - y) + 1;
+	    }
+	}
+}
+
+

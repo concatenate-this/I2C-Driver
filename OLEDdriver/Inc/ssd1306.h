@@ -20,4 +20,7 @@ int ssd1306_update(void);
 void ssd1306_clear(void);
 void ssd1306_clearPixel(uint8_t x, uint8_t y);
 void ssd1306_drawLine(int x0, int y0, int x1, int y1);
+void ssd1306_drawRectangle(int x, int y, int width, int height);
+void ssd1306_drawCircle(int xc, int yc, int r);
+void ssd1306_drawSemicircle(int xc, int yc, int r, int direction);
 #endif /* SSD1306_H_ */
